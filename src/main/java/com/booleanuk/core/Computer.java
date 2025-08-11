@@ -4,24 +4,32 @@ import java.util.ArrayList;
 
 public class Computer {
     public ArrayList<Game> installedGames = new ArrayList<>();
+    private PowerSupply powerSupply;
 
-    public void turnOn() {
-        PowerSupply psu = new PowerSupply();
-        psu.turnOn();
+    public Computer(PowerSupply powerSupply) {
+        this.powerSupply = powerSupply;
     }
 
-    public void installGame() {
-        Game game = new Game("Morrowind");
+    public Computer(PowerSupply powerSupply, ArrayList<Game> preInstalled) {
+        this.powerSupply = powerSupply;
+        this.installedGames = preInstalled;
+    }
+
+    public void turnOn() {
+        this.powerSupply.isOn = true;
+    }
+
+    public void installGame(String name) {
+        Game game = new Game(name);
         this.installedGames.add(game);
     }
 
-    public String playGame() {
+    public String playGame(String name) {
         for (Game g : this.installedGames) {
-            if (g.name.equals("Morrowind")) {
+            if (g.name.equals(name)) {
                 return g.start();
             }
         }
-
         return "Game not installed";
     }
 }
