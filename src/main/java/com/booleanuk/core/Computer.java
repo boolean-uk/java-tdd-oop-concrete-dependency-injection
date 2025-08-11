@@ -4,20 +4,27 @@ import java.util.ArrayList;
 
 public class Computer {
     public ArrayList<Game> installedGames = new ArrayList<>();
+    public PowerSupply psu;
+
+    public Computer(PowerSupply psu) {
+        this.psu = psu;
+    }
+    public Computer(PowerSupply psu, ArrayList<Game> installedGames) {
+        this.psu = psu;
+        this.installedGames = installedGames;
+    }
 
     public void turnOn() {
-        PowerSupply psu = new PowerSupply();
         psu.turnOn();
     }
 
-    public void installGame() {
-        Game game = new Game("Morrowind");
+    public void installGame(Game game) {
         this.installedGames.add(game);
     }
 
-    public String playGame() {
+    public String playGame(String name) {
         for (Game g : this.installedGames) {
-            if (g.name.equals("Morrowind")) {
+            if (g.name.equals(name)) {
                 return g.start();
             }
         }
