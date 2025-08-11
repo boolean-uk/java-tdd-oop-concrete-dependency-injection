@@ -18,9 +18,10 @@ class ComputerTest {
     @Test
     public void shouldInstallGames() {
         PowerSupply myPsu = new PowerSupply();
-        Computer myPc = new Computer(myPsu);
+        Game game = new Game("Final Fantasy XI");
+        Computer myPc = new Computer(myPsu, game);
 
-        myPc.installGame("Final Fantasy XI");
+        myPc.installGame(game);
 
         Assertions.assertEquals(1, myPc.installedGames.size());
         Assertions.assertEquals("Final Fantasy XI", myPc.installedGames.get(0).name);
@@ -29,14 +30,17 @@ class ComputerTest {
     @Test
     public void shouldPlayGames() {
         PowerSupply myPsu = new PowerSupply();
+        Game game1 = new Game("Duck Game");
+        Game game2 = new Game("Dragon's Dogma: Dark Arisen");
+        Game game3 = new Game("Morrowind");
         Computer myPc = new Computer(myPsu);
 
-        myPc.installGame("Duck Game");
-        myPc.installGame("Dragon's Dogma: Dark Arisen");
+        myPc.installGame(game1);
+        myPc.installGame(game2);
 
-        Assertions.assertEquals("Playing Duck Game", myPc.playGame("Duck Game"));
-        Assertions.assertEquals("Playing Dragon's Dogma: Dark Arisen", myPc.playGame("Dragon's Dogma: Dark Arisen"));
-        Assertions.assertEquals("Game not installed", myPc.playGame("Morrowind"));
+        Assertions.assertEquals("Playing Duck Game", myPc.playGame(game1));
+        Assertions.assertEquals("Playing Dragon's Dogma: Dark Arisen", myPc.playGame(game2));
+        Assertions.assertEquals("Game not installed", myPc.playGame(game3));
     }
 
     @Test
